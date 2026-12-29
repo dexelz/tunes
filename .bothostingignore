@@ -1,0 +1,12 @@
+# Keep host deployment bundles and local build artifacts off the server.
+/deploy/
+/target/
+/.env
+/tunes.db*
+/.toolchain/
+/.cargo/
+/.apt/
+/.local/
+/.deno/
+/.cache/
+/node_modules/

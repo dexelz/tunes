@@ -1,0 +1,29 @@
+[package]
+name = "tunes"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.83"
+description = "A modular Discord community bot built in Rust"
+license = "MIT"
+
+[dependencies]
+anyhow = "1"
+async-trait = "0.1"
+dotenvy = "0.15"
+poise = { version = "0.7.1", default-features = false, features = ["handle_panics"] }
+rand = "0.8"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+serenity = { version = "0.12.5", default-features = false, features = ["rustls_backend"] }
+songbird = { version = "0.6.1", default-features = false, features = ["builtin-queue", "driver", "gateway", "rustls", "serenity", "tungstenite"] }
+symphonia = { version = "0.5.5", default-features = false, features = ["aac", "flac", "isomp4", "mkv", "mp3", "ogg", "pcm", "vorbis", "wav"] }
+sqlx = { version = "0.8.6", default-features = false, features = ["runtime-tokio-rustls", "sqlite"] }
+time = { version = "0.3", features = ["formatting"] }
+tokio = { version = "1", default-features = false, features = ["macros", "rt-multi-thread", "time"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", default-features = false, features = ["env-filter", "fmt"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"
